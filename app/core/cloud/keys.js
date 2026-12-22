@@ -1,0 +1,13 @@
+export const QUEUE = 'echo:cloud:queue';
+export const AUDIO = 'echo:cloud:audio';
+export const STUCK = 'echo:cloud:stuck';
+export const LINK = 'echo:cloud:link';
+export const LAST = 'echo:cloud:last';
+export const BASE = 'echo:cloud:base';
+export const CLASHES = 'echo:cloud:clashes';
+export const PULLED = 'echo:cloud:pulled';
+export const AUDIO_GONE = 'echo:cloud:audio-gone';
+export const JOINED = 'echo:cloud:joined';
+export const SERVER = 'echo:cloud:server';
+export const TAKES = 'echo:cloud:takes';
+export const cursorName = (table) => `cloud:${table}`;

@@ -1,0 +1,14 @@
+{
+  "name": "mullo",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Voice notes and conversations into a transcript, summary and action items: web, Android phone and iPhone.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "build:android": "node scripts/build-android.mjs"
+  }
+}

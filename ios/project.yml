@@ -1,0 +1,74 @@
+name: Mullo
+options:
+  bundleIdPrefix: app.mullo
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.4"
+    CURRENT_PROJECT_VERSION: "47"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Mullo:
+    type: application
+    platform: iOS
+    sources:
+      - Mullo
+      - Shared/ADTS.swift
+    scheme: {}
+    info:
+      path: Mullo/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDisplayName: Mullo
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSMicrophoneUsageDescription: Mullo records your voice notes and conversations when you press Record.
+        NSCameraUsageDescription: Mullo uses the camera only when you take a profile photo or a picture for a problem report.
+        NSPhotoLibraryAddUsageDescription: Mullo saves a picture to your photos only when you choose Save Image.
+        UIBackgroundModes: [audio, remote-notification]
+        NSUserActivityTypes: [app.mullo.note]
+        BGTaskSchedulerPermittedIdentifiers: [app.mullo.transcribe.*]
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleURLTypes:
+          - CFBundleURLName: app.mullo.open
+            CFBundleURLSchemes: [mullo]
+        WKAppBoundDomains: [mullo.lizai.io]
+        NSSupportsLiveActivities: true
+    entitlements:
+      path: Mullo/Mullo.entitlements
+      properties:
+        com.apple.developer.applesignin: [Default]
+        aps-environment: development
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.mullo
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: MulloLive
+        embed: true
+
+  MulloLive:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.2"
+    sources:
+      - MulloLive
+      - Mullo/RecordingActivity.swift
+    info:
+      path: MulloLive/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDisplayName: Mullo
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.mullo.live
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES

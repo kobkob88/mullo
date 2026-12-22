@@ -1,0 +1,41 @@
+Mullo
+Copyright (C) 2026 LizAI Studios
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, version 3 (AGPL-3.0-only). See LICENSE.
+
+In short:
+- You may use, study, change and share Mullo, including for your own business.
+- If you share a changed version, or run one as a service that other people
+  use over a network, you must offer those people your source code under the
+  same license.
+- Mullo comes with no warranty.
+
+The license covers the code. It does not give rights to the Mullo and lizai
+names, logos or icons as used for this product, or to the hosted Mullo Pro
+service. A fork must use its own name and icons so nobody mistakes it for
+the original.
+
+Other licensing: the copyright holder can offer Mullo under other terms (for
+example, to build it into a closed product). Contributions are accepted on
+the terms in CONTRIBUTING.md, which keep that possible.
+
+Third-party models (not in this repository; downloaded by the Android app
+only when the person turns on "Transcribe on this phone"):
+- Speech model: NVIDIA Parakeet TDT 0.6B v3, CC-BY-4.0
+  (https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3,
+  https://creativecommons.org/licenses/by/4.0/), used as the int8 export
+  made by the sherpa-onnx (k2-fsa) project.
+
+Third-party code and models in the Android app:
+- Firebase Cloud Messaging (https://github.com/firebase/firebase-android-sdk),
+  Apache License 2.0.
+- Google Play Billing Library, under the Android Software Development Kit
+  License (https://developer.android.com/studio/terms).
+- sherpa-onnx (https://github.com/k2-fsa/sherpa-onnx), Apache License 2.0,
+  which includes ONNX Runtime (https://github.com/microsoft/onnxruntime),
+  MIT License, Copyright (c) Microsoft Corporation.
+- Silero VAD voice activity model, android/app/src/main/assets/silero_vad.onnx
+  (https://github.com/snakers4/silero-vad), MIT License,
+  Copyright (c) 2020-present Silero Team.

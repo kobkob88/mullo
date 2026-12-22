@@ -1,0 +1,14 @@
+node_modules/
+dist/
+app/config.json
+.env*
+.DS_Store
+ios/*.xcodeproj/
+ios/*/Info.plist
+ios/*/*.entitlements
+ios/build/
+xcuserdata/
+DerivedData/
+google-services.json
+GoogleService-Info.plist
+*.p8

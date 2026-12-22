@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-shell="computer">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Capture conversations and voice notes; get summaries and action items.">
+  <title>Mullo</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <script src="boot.js"></script>
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#view" data-action="skip-to-content">Skip to content</a>
+  <header class="shell-head">
+    <span class="shell-head__start">
+      <a class="brand" href="#/library">Mullo</a>
+      <a class="head-signin" id="head-signin" href="#/settings/account" hidden>Sign in</a>
+    </span>
+    <span class="shell-head__end">
+      <span id="pending-badge" class="pending" role="status" hidden></span>
+      <a class="head-search" href="#/search" aria-label="Search" title="Search"><svg class="tabbar__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/></svg></a>
+      <button class="head-avatar" id="head-avatar" type="button" data-action="profile-menu" data-nav="settings" aria-label="Account and settings" aria-haspopup="dialog" aria-expanded="false" title="Account and settings"><span class="head-avatar__face" aria-hidden="true"><svg class="tabbar__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="3.6"/><path d="M5.5 19.5c1.2-3.2 3.7-4.8 6.5-4.8s5.3 1.6 6.5 4.8"/></svg></span></button>
+    </span>
+  </header>
+
+  <main id="view" class="view" tabindex="-1">
+    <p class="muted">Loading…</p>
+  </main>
+
+  <div class="capsule-dock" id="capsule" role="region" aria-label="Record and Ask" hidden></div>
+
+  <nav class="tabbar" aria-label="Main">
+    <a class="tabbar__brand" href="#/library">M<span class="tabbar__brand-rest">ullo</span></a>
+    <button class="tabbar__fold" type="button" data-action="rail-fold" data-magnet aria-expanded="true" aria-label="Collapse menu" title="Collapse menu"><svg class="tabbar__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/></svg></button>
+    <div class="side-undo-slot" id="side-undo" role="status"></div>
+    <a class="tabbar__item" href="#/library" data-nav="library"><span class="tabbar__icon" aria-hidden="true"><svg class="tabbar__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="M8.5 9h7M8.5 12h7M8.5 15h4"/></svg></span><span class="tabbar__label">Memory</span></a>
+    <div class="side-tags" id="side-tags" role="group" aria-label="Tags" hidden></div>
+    <a class="tabbar__item" href="#/actions" data-nav="actions"><span class="tabbar__icon" aria-hidden="true"><svg class="tabbar__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="tabbar__label">To do</span></a>
+    <a class="tabbar__item" href="#/ai" data-nav="search"><span class="tabbar__icon" aria-hidden="true"><svg class="tabbar__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M10 4.5 11.8 9.2 16.5 11 11.8 12.8 10 17.5 8.2 12.8 3.5 11 8.2 9.2Z"/><path d="M18 3.5v4M16 5.5h4"/></svg></span><span class="tabbar__label">Mullo AI</span></a>
+    <a class="tabbar__item" href="#/dictate" data-nav="dictate" hidden><span class="tabbar__icon" aria-hidden="true"><svg class="tabbar__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg></span><span class="tabbar__label">Dictate</span></a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" data-action="toast-dismiss" hidden></div>
+  <div id="announce" class="visually-hidden" aria-live="polite"></div>
+</body>
+</html>
